@@ -1,13 +1,12 @@
 # Cross-Life-Point (Crosspoint 2.0 + Lifepoint Counter) for the Xteink X4 Pro (touch)
 
-> **Untested build.** This version was built and checked (valid ESP32-S3 image), but it has
-> **not been tried on a real X4 Pro yet**. Make a backup before flashing (see below).
+> **Tested on a real X4 Pro.** Make a backup before flashing (see below).
 > For the button-based Xteink X4, use the `lifepoints` branch and its releases instead
 > ([LIFEPOINTS.md](./LIFEPOINTS.md)).
 
 > **Made with AI.** LifePoints was built with [Claude](https://claude.ai), Anthropic's AI assistant,
-> guided and reviewed by the project owner. It was **tested on a real Xteink X4**; this touch
-> version for the X4 Pro is not tested on a device yet.
+> guided and reviewed by the project owner. It was **tested on a real Xteink X4 and a real
+> Xteink X4 Pro**.
 
 The X4 Pro has a touchscreen, a capacitive Home key, two small nav buttons and no front
 buttons. This branch (`lifepoints-x4pro`) adds touch controls to LifePoints. Everything else in
@@ -56,8 +55,8 @@ Everything else works like the X4 version:
 - **Stays awake:** the device sleeps only after 20 minutes without input while LifePoints is
   open (a longer sleep setting is kept).
 
-"Right" and "Left" are CrossPoint's names for the two nav buttons; which one sits where on
-the case still has to be confirmed on a real X4 Pro.
+Confirmed on a real X4 Pro: the **right** nav button shows the history, the **left** one
+resets the game.
 
 ## Screens
 
@@ -92,6 +91,7 @@ Backup and restore work like on the X4, with `--chip esp32s3`:
 
 ```bash
 esptool --chip esp32s3 read-flash 0 0x1000000 backup_x4pro_16MB.bin
+# if the read stops with "serial noise or corruption", add --no-stub (slower, but reliable)
 esptool --chip esp32s3 write-flash 0 backup_x4pro_16MB.bin
 ```
 
