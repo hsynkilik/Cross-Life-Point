@@ -4,8 +4,7 @@
 
 > **Made with AI, tested on real hardware.** LifePoints (code, screen renders and documentation)
 > was built with [Claude](https://claude.ai), Anthropic's AI assistant, guided and reviewed by the
-> project owner. It was **tested on a real Xteink X4**. The X4 Pro build has not been tested on a
-> device yet.
+> project owner. It was **tested on a real Xteink X4 and a real Xteink X4 Pro**.
 
 Cross-Life-Point is the open-source [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader)
 2.0 firmware with one extra menu entry, **LifePoints**: a two-player life tracker on the e-paper
@@ -23,7 +22,7 @@ full e-reader.
 - Per-player history of every change (hold the top side button), stays awake for 20 minutes
 - **Xteink X4:** front buttons, tested on a real device:
   [guide](https://github.com/hsynkilik/Cross-Life-Point/blob/lifepoints/LIFEPOINTS.md)
-- **Xteink X4 Pro:** touch fields, untested build:
+- **Xteink X4 Pro:** touch fields, tested on a real device:
   [guide](https://github.com/hsynkilik/Cross-Life-Point/blob/lifepoints-x4pro/LIFEPOINTS-X4PRO.md)
 - Ready-to-flash firmware: **[Releases](https://github.com/hsynkilik/Cross-Life-Point/releases)**
 
