@@ -19,8 +19,8 @@
 // A player at 0 gets a skull ("YOU LOSE") at once; 0.5 s later the other player
 // gets a trophy with rays ("YOU WIN").
 // Touch boards (X4 Pro): tap the +/- band at either end instead of the front
-// keys (- on each player's left, + on their right; hold = 5), hold a Left/Right
-// nav button 1 s to reset, and press Home to leave.
+// keys (- on each player's left, + on their right; hold = 5), hold the Left nav
+// button 1 s for the history, the Right one 2 s to reset, and press Home to leave.
 class LifePointsActivity final : public Activity {
  public:
   explicit LifePointsActivity(GfxRenderer& renderer, MappedInputManager& mappedInput)
@@ -43,8 +43,8 @@ class LifePointsActivity final : public Activity {
   GfxRenderer::Orientation savedOrientation = GfxRenderer::Orientation::Portrait;
   unsigned long pressStart[FRONT_KEYS] = {};
   bool pressActive[FRONT_KEYS] = {};
-  // Side keys: 0 = history (X4 top side key / X4 Pro Right), 1 = reset
-  // (X4 bottom side key / X4 Pro Left).
+  // Side keys: 0 = history (X4 top side key / X4 Pro Left), 1 = reset
+  // (X4 bottom side key / X4 Pro Right).
   unsigned long sideStart[2] = {};
   bool sideActive[2] = {};
   bool sideDone[2] = {};

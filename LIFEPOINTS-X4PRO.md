@@ -32,9 +32,9 @@ seat, **−** is on the left and **+** is on the right.
 | −1 / +1 | Tap a − or + field |
 | −5 / +5 | Hold a field for 0.6 seconds or longer, then lift |
 | Cancel a press | Slide the finger out of the field before lifting |
-| Show / hide the history | Hold the **Right** nav button for 1 second |
+| Show / hide the history | Hold the **Left** nav button for 1 second |
 | Close the history | Tap any − or + field (no total changes) |
-| Reset to 40/40 | Hold the **Left** nav button for 2 seconds (also clears the history) |
+| Reset to 40/40 | Hold the **Right** nav button for 2 seconds (also clears the history) |
 | Back to the home menu | Press the Home key |
 
 **Touch is locked to the four fields.** Taps anywhere else (on the numbers, the divider)
@@ -55,7 +55,7 @@ Everything else works like the X4 version:
 - **Stays awake:** the device sleeps only after 20 minutes without input while LifePoints is
   open (a longer sleep setting is kept).
 
-Confirmed on a real X4 Pro: the **right** nav button shows the history, the **left** one
+Confirmed on a real X4 Pro: the **left** nav button shows the history, the **right** one
 resets the game.
 
 ## Screens
@@ -65,7 +65,7 @@ resets the game.
 | Game in progress (bottom player just lost 6) | <img src="docs/lifepoints/x4pro/screen_game.png" width="160"> | <img src="docs/lifepoints/x4pro/view_game_bottom_player.png" width="300"> |
 | Top player reaches 0 | <img src="docs/lifepoints/x4pro/screen_skull.png" width="160"> | <img src="docs/lifepoints/x4pro/view_loser.png" width="300"> (loser) |
 | 0.5 seconds later | <img src="docs/lifepoints/x4pro/screen_trophy.png" width="160"> | <img src="docs/lifepoints/x4pro/view_winner.png" width="300"> (winner) |
-| History (hold Right 1 s) | | <img src="docs/lifepoints/x4pro/view_history.png" width="300"> (bottom player lost 4, then 5) |
+| History (hold Left 1 s) | | <img src="docs/lifepoints/x4pro/view_history.png" width="300"> (bottom player lost 4, then 5) |
 
 The minus signs in the circles run along the short side of the screen, so they read as a
 minus for players looking at the device from the side.
