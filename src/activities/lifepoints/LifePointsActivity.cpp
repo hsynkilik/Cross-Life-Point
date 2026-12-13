@@ -25,7 +25,7 @@ constexpr unsigned long IDLE_SLEEP_MS = 20UL * 60UL * 1000UL;
 constexpr unsigned long EXIT_WINDOW_MS = 3000;
 constexpr unsigned long DELTA_DELAY_MS = 2000;
 constexpr unsigned long TROPHY_DELAY_MS = 500;
-constexpr unsigned long AUTO_RESET_MS = 7000;  // after YOU WIN appears
+constexpr unsigned long AUTO_RESET_MS = 10000;  // after YOU WIN appears
 
 // Screen layout (portrait): outer frame, divider, and the +/- band at each end.
 constexpr int MARGIN = 6;
