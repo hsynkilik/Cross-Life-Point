@@ -104,7 +104,7 @@ Cross-Life-Point is the open-source <a href="https://github.com/crosspoint-reade
 <li>Two players, both start at <strong>40 life</strong>: Flesh and Blood Classic Constructed. It also fits Magic: The Gathering Commander and any other card game that tracks life.</li>
 <li><strong>Change indicator:</strong> a small "−7" or "+2" under your total counts along while you press. Presses less than 2 seconds apart add up, and the number stays until your next round of presses.</li>
 <li style="list-style:none;margin:6px 0 10px"><img src="img/x4-counting.png" width="1300" height="360" style="max-width:100%;height:auto" alt="The small number counts along: -1, then -2, then -7 after a hold"></li>
-<li><strong>Game over:</strong> a skull with crossed bones and "YOU LOSE" at 0, then, half a second later, a trophy with rays and "YOU WIN" for the winner. Pressing + undoes a mistaken 0.</li>
+<li><strong>Game over:</strong> a skull with crossed bones and "YOU LOSE" at 0, then, half a second later, a trophy with rays and "YOU WIN" for the winner. Pressing + undoes a mistaken 0. On the X4 Pro the game starts over by itself 10 seconds after "YOU WIN".</li>
 <li><strong>E-ink friendly:</strong> a full refresh only when opening and on reset, fast refresh otherwise, nothing redraws if nothing changed.</li>
 <li><strong>History per player:</strong> hold the top side button to see every change on your own half, from "Start 40" down to the newest change in bold. The newest 9 stay when the list gets long.</li>
 <li><strong>Stays awake for 20 minutes</strong> without input while LifePoints is open.</li>
@@ -144,6 +144,7 @@ Cross-Life-Point is the open-source <a href="https://github.com/crosspoint-reade
 <tr><td>Cancel</td><td>slide out of the field before lifting</td></tr>
 <tr><td>History</td><td>hold the left nav button 1 s (tap a field to close)</td></tr>
 <tr><td>Reset to 40/40</td><td>hold the right nav button 2 s (also clears the history)</td></tr>
+<tr><td>New game</td><td>automatic, 10 s after YOU WIN (+ on the loser cancels it)</td></tr>
 <tr><td>Home menu</td><td>Home key</td></tr>
 </table>
 <figure style="max-width:520px;margin:6px 0 18px"><img src="img/x4pro-history.png" width="800" height="480" alt="Cross-Life-Point history on the Xteink X4 Pro with framed touch fields"><figcaption>History on the X4 Pro (layout illustration), with the touch fields still visible.</figcaption></figure>
@@ -159,7 +160,7 @@ esptool --chip esp32c3 write-flash 0x10000 custom.bin</pre>
 <h2>FAQ</h2>
 <details><summary>Can I use it for Magic: The Gathering?</summary><p>Yes. Both players start at 40, which matches Commander. It works for any two-player game that tracks life totals.</p></details>
 <details><summary>Do I lose my e-reader?</summary><p>No. Cross-Life-Point is the normal CrossPoint 2.0 firmware with one extra menu entry. Books, library and settings stay as they are.</p></details>
-<details><summary>Does it work on the Xteink X4 Pro?</summary><p>Yes. There is a touch version for the X4 Pro, tested on a real device. Use <code>custom-x4pro.bin</code> from the release “Cross-Life-Point 1.0 for X4 Pro”.</p></details>
+<details><summary>Does it work on the Xteink X4 Pro?</summary><p>Yes. There is a touch version for the X4 Pro, tested on a real device. Use <code>custom-x4pro.bin</code> from the release “Cross-Life-Point 1.1 for X4 Pro”.</p></details>
 <details><summary>Can I see who lost how much?</summary><p>Yes. Hold the top side button for 1 second. Each half shows that player's own history: every change and the new total, newest at the bottom. Resetting clears it.</p></details>
 <details><summary>Why not press two buttons at once to reset?</summary><p>On the X4 all four front buttons share one analog input, so two buttons pressed together read as one wrong button. Holding a side button is reliable.</p></details>
 <details><summary>Was this made with AI?</summary><p>Yes. The LifePoints code, the screen renders and this website were built with Claude, Anthropic's AI assistant, guided and reviewed by the project owner. Both the X4 and the X4 Pro version were tested on real devices.</p></details>
@@ -196,7 +197,7 @@ cv.addEventListener('pointermove',e=>{if(zone<0)return;const[x,y]=toPortrait(e);
 cv.addEventListener('pointerup',()=>{if(zone<0)return;const z=zone,now=performance.now(),ok=inZone;zone=-1;down[z]=false;if(ok)apply(z,now-start[z]>=600,now);else{st.textContent='Cancelled: the finger left the field.';draw();}});
 document.getElementById('rot').onclick=()=>{land=!land;setup();};
 document.getElementById('reset').onclick=()=>{life=[40,40];pend=[0,0];pendOn=[false,false];shown=[0,0];updOver(performance.now());draw();st.textContent='Reset to 40/40.';};
-setInterval(()=>{const now=performance.now();let ch=false;for(let p=0;p<2;p++){const kd=p==1?(down[0]||down[1]):(down[2]||down[3]);if(kd)continue;if(pendOn[p]&&now-last[p]>=2000){pendOn[p]=false;}}if(over&&!trophy&&now-overSince>=500){trophy=true;ch=true;}if(ch)draw();},50);
+setInterval(()=>{const now=performance.now();let ch=false;for(let p=0;p<2;p++){const kd=p==1?(down[0]||down[1]):(down[2]||down[3]);if(kd)continue;if(pendOn[p]&&now-last[p]>=2000){pendOn[p]=false;}}if(over&&!trophy&&now-overSince>=500){trophy=true;ch=true;}if(over&&trophy&&now-overSince>=10500){life=[40,40];pend=[0,0];pendOn=[false,false];shown=[0,0];updOver(now);ch=true;st.textContent='New game: reset to 40/40 10 seconds after YOU WIN.';}if(ch)draw();},50);
 setup();
 </script>
 </body>
