@@ -49,10 +49,12 @@ Everything else works like the X4 version:
   The history records the sum 2 seconds after the last tap.
 - A player at 0 gets a skull with crossed bones and "YOU LOSE"; half a second later the other
   player gets a trophy with rays and "YOU WIN".
-- **Auto-reset (new in 1.1):** 10 seconds after "YOU WIN" appears, both players are back at
+- **Auto-reset (new in 1.1):** 20 seconds after "YOU WIN" appears, both players are back at
   40/40 and the history is cleared, like a normal reset. Pressing + on the loser within these
-  10 seconds cancels it and the game goes on. Leaving for the home menu and coming back starts
-  the 10 seconds over.
+  20 seconds cancels it and the game goes on. Leaving for the home menu and coming back starts
+  the 20 seconds over.
+- **No outer frame (new in 1.1):** the case covers the screen edge, so the screen has only the
+  divider in the middle and two larger touch bands, one at each end.
 - Full refresh only when opening LifePoints and on reset; fast refresh otherwise.
 - **History per player:** each half shows that player's own changes, "Start 40" at the top,
   the newest in bold at the bottom; with more than 9 changes the newest 9 stay.
@@ -69,7 +71,7 @@ resets the game.
 | Game in progress (bottom player just lost 6) | <img src="docs/lifepoints/x4pro/screen_game.png" width="160"> | <img src="docs/lifepoints/x4pro/view_game_bottom_player.png" width="300"> |
 | Top player reaches 0 | <img src="docs/lifepoints/x4pro/screen_skull.png" width="160"> | <img src="docs/lifepoints/x4pro/view_loser.png" width="300"> (loser) |
 | 0.5 seconds later | <img src="docs/lifepoints/x4pro/screen_trophy.png" width="160"> | <img src="docs/lifepoints/x4pro/view_winner.png" width="300"> (winner) |
-| 10 seconds after YOU WIN | back to 40/40 automatically (+ on the loser cancels it) | |
+| 20 seconds after YOU WIN | back to 40/40 automatically (+ on the loser cancels it) | |
 | History (hold Left 1 s) | | <img src="docs/lifepoints/x4pro/view_history.png" width="300"> (bottom player lost 4, then 5) |
 
 The minus signs in the circles run along the short side of the screen, so they read as a
