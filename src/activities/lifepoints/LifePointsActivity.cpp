@@ -405,10 +405,10 @@ void LifePointsActivity::loop() {
 
   // Side keys, held: history toggles after 1 s, reset after 2 s.
   // X4: top / bottom side key (own ADC pin, so holding one is unambiguous).
-  // X4 Pro (touch): Right nav button = history, Left = reset. The board reports
-  // its two nav keys as the page pair (Left -> BTN_UP, Right -> BTN_DOWN).
-  const uint8_t SIDE_KEY[2] = {touch ? HalGPIO::BTN_DOWN : HalGPIO::BTN_UP,
-                               touch ? HalGPIO::BTN_UP : HalGPIO::BTN_DOWN};
+  // X4 Pro (touch): Left nav button = history, Right = reset. The board reports
+  // its two nav keys as the page pair (Left -> BTN_UP, Right -> BTN_DOWN), so
+  // both boards use the same indices.
+  const uint8_t SIDE_KEY[2] = {HalGPIO::BTN_UP, HalGPIO::BTN_DOWN};
   constexpr unsigned long SIDE_HOLD_MS[2] = {HISTORY_HOLD_MS, RESET_HOLD_MS};
   for (int s = 0; s < 2; ++s) {
     const bool down = gpio.isPressed(SIDE_KEY[s]);
