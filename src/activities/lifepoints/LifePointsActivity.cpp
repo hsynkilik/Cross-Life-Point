@@ -25,6 +25,7 @@ constexpr unsigned long IDLE_SLEEP_MS = 20UL * 60UL * 1000UL;
 constexpr unsigned long EXIT_WINDOW_MS = 3000;
 constexpr unsigned long DELTA_DELAY_MS = 2000;
 constexpr unsigned long TROPHY_DELAY_MS = 500;
+constexpr unsigned long AUTO_RESET_MS = 7000;  // after YOU WIN appears
 
 // Screen layout (portrait): outer frame, divider, and the +/- band at each end.
 constexpr int MARGIN = 6;
@@ -293,6 +294,8 @@ void LifePointsActivity::onEnter() {
   // A game decided before leaving shows its trophy right away.
   gameOver = (life1 == 0) != (life2 == 0);
   trophyShown = gameOver;
+  // The auto-reset wait starts over, so coming back does not reset at once.
+  gameOverSince = lastInput - TROPHY_DELAY_MS;
   fullRefreshPending = true;
   requestUpdate();
 }
@@ -410,6 +413,20 @@ void LifePointsActivity::loop() {
   // both boards use the same indices.
   const uint8_t SIDE_KEY[2] = {HalGPIO::BTN_UP, HalGPIO::BTN_DOWN};
   constexpr unsigned long SIDE_HOLD_MS[2] = {HISTORY_HOLD_MS, RESET_HOLD_MS};
+  const auto resetGame = [&]() {
+    life1 = START_LIFE;
+    life2 = START_LIFE;
+    seqStep = 0;
+    for (int p = 0; p < 2; ++p) {
+      pendingDelta[p] = 0;
+      deltaPending[p] = false;
+      shownDelta[p] = 0;
+      historyCount[p] = 0;
+    }
+    showHistory = false;
+    updateGameOver(now);
+    markChanged(true);
+  };
   for (int s = 0; s < 2; ++s) {
     const bool down = gpio.isPressed(SIDE_KEY[s]);
     if (down) lastInput = now;
@@ -427,18 +444,7 @@ void LifePointsActivity::loop() {
       requestUpdate();
       continue;
     }
-    life1 = START_LIFE;
-    life2 = START_LIFE;
-    seqStep = 0;
-    for (int p = 0; p < 2; ++p) {
-      pendingDelta[p] = 0;
-      deltaPending[p] = false;
-      shownDelta[p] = 0;
-      historyCount[p] = 0;
-    }
-    showHistory = false;
-    updateGameOver(now);
-    markChanged(true);
+    resetGame();
   }
 
   // Close a player's round of presses once they stopped for 2 s and log it in
@@ -459,6 +465,12 @@ void LifePointsActivity::loop() {
   if (gameOver && !trophyShown && now - gameOverSince >= TROPHY_DELAY_MS) {
     trophyShown = true;
     requestUpdate();  // fast refresh
+  }
+
+  // A finished game starts over on its own AUTO_RESET_MS after YOU WIN.
+  // Pressing + on the loser ends the game over and so cancels this.
+  if (gameOver && trophyShown && now - gameOverSince >= TROPHY_DELAY_MS + AUTO_RESET_MS) {
+    resetGame();
   }
 
   if (touch) {
