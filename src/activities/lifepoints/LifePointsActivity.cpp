@@ -25,12 +25,17 @@ constexpr unsigned long IDLE_SLEEP_MS = 20UL * 60UL * 1000UL;
 constexpr unsigned long EXIT_WINDOW_MS = 3000;
 constexpr unsigned long DELTA_DELAY_MS = 2000;
 constexpr unsigned long TROPHY_DELAY_MS = 500;
-constexpr unsigned long AUTO_RESET_MS = 10000;  // after YOU WIN appears
+constexpr unsigned long AUTO_RESET_MS = 20000;  // after YOU WIN appears
 
 // Screen layout (portrait): outer frame, divider, and the +/- band at each end.
 constexpr int MARGIN = 6;
 constexpr int LINE = 4;
 constexpr int KEY_STRIP = 72;
+// Touch boards: no outer frame (the case bezel hides the screen edge), a taller
+// key strip at each end, and bigger circles.
+constexpr int TOUCH_STRIP = 110;
+constexpr int TOUCH_INSET = 10;
+constexpr int TOUCH_BOX_X = 16;
 
 // Physical front keys, left to right.
 constexpr uint8_t FRONT_KEY[4] = {HalGPIO::BTN_BACK, HalGPIO::BTN_CONFIRM, HalGPIO::BTN_LEFT, HalGPIO::BTN_RIGHT};
@@ -267,10 +272,10 @@ void drawHistory(const GfxRenderer& renderer, const int player, const int x0, co
   }
 }
 
-void drawKeyCircle(const GfxRenderer& renderer, int cx, int cy, bool plus) {
-  constexpr int D = 46;
-  constexpr int BAR = 22;
-  constexpr int THICK = 4;
+void drawKeyCircle(const GfxRenderer& renderer, int cx, int cy, bool plus, bool big = false) {
+  const int D = big ? 66 : 46;
+  const int BAR = big ? 32 : 22;
+  const int THICK = big ? 5 : 4;
   renderer.drawRoundedRect(cx - D / 2, cy - D / 2, D, D, 3, D / 2, true);
   // Players read the screen sideways, so the minus bar runs top to bottom.
   renderer.fillRect(cx - THICK / 2, cy - BAR / 2, THICK, BAR);
@@ -340,7 +345,7 @@ void LifePointsActivity::markChanged(const bool forceFull) {
 int LifePointsActivity::touchZoneAt(const int x, const int y) const {
   const int width = renderer.getScreenWidth();
   const int height = renderer.getScreenHeight();
-  const int band = MARGIN + LINE + KEY_STRIP;
+  const int band = TOUCH_STRIP;
   const bool leftHalf = x < width / 2;
   if (y >= height - band) return leftHalf ? 0 : 1;
   if (y < band) return leftHalf ? 2 : 3;
@@ -540,15 +545,23 @@ void LifePointsActivity::render(RenderLock&&) {
   const int width = renderer.getScreenWidth();
   const int height = renderer.getScreenHeight();
   renderer.clearScreen();
-  renderer.drawRect(MARGIN, MARGIN, width - 2 * MARGIN, height - 2 * MARGIN, LINE, true);
+  const bool touch = gpio.hasTouch();
+  // Distance from the screen edge to the key strip, and the strip's height.
+  const int edge = touch ? 0 : MARGIN + LINE;
+  const int strip = touch ? TOUCH_STRIP : KEY_STRIP;
   const int mid = height / 2;
-  renderer.fillRect(MARGIN, mid - LINE / 2, width - 2 * MARGIN, LINE);
+  if (touch) {
+    renderer.fillRect(0, mid - LINE / 2, width, LINE);
+  } else {
+    renderer.drawRect(MARGIN, MARGIN, width - 2 * MARGIN, height - 2 * MARGIN, LINE, true);
+    renderer.fillRect(MARGIN, mid - LINE / 2, width - 2 * MARGIN, LINE);
+  }
 
   // Halves mirror each other around the divider; the bottom one stops above
   // the key strip, so both number areas are the same size.
   const int innerX = MARGIN + LINE;
   const int innerW = width - 2 * innerX;
-  const int areaH = mid - LINE / 2 - innerX - KEY_STRIP;
+  const int areaH = mid - LINE / 2 - edge - strip;
   const int areaY[2] = {mid - LINE / 2 - areaH, mid + LINE / 2};
   const int lives[2] = {life1, life2};
   const bool anyDead = life1 == 0 || life2 == 0;
@@ -576,25 +589,24 @@ void LifePointsActivity::render(RenderLock&&) {
     }
   }
 
-  const int bottomCircleY = height - MARGIN - LINE - KEY_STRIP / 2;
-  if (gpio.hasTouch()) {
+  const int bottomCircleY = height - edge - strip / 2;
+  if (touch) {
     // A frame around each band, split in the middle: the outlines are exactly
     // the touch zones (see touchZoneAt).
-    constexpr int INSET = 6;
     constexpr int BOX_LINE = 3;
-    const int boxX = MARGIN + LINE + INSET;
+    const int boxX = TOUCH_BOX_X;
     const int boxW = width - 2 * boxX;
-    const int boxH = KEY_STRIP - 2 * INSET;
-    for (const int boxY : {MARGIN + LINE + INSET, height - MARGIN - LINE - KEY_STRIP + INSET}) {
+    const int boxH = strip - 2 * TOUCH_INSET;
+    for (const int boxY : {TOUCH_INSET, height - strip + TOUCH_INSET}) {
       renderer.drawRect(boxX, boxY, boxW, boxH, BOX_LINE, true);
       renderer.fillRect(width / 2 - BOX_LINE / 2, boxY, BOX_LINE, boxH);
     }
     // One circle per touch zone: - on each player's left.
-    const int topCircleY = MARGIN + LINE + KEY_STRIP / 2;
-    drawKeyCircle(renderer, width / 4, topCircleY, true);
-    drawKeyCircle(renderer, width * 3 / 4, topCircleY, false);
-    drawKeyCircle(renderer, width / 4, bottomCircleY, false);
-    drawKeyCircle(renderer, width * 3 / 4, bottomCircleY, true);
+    const int topCircleY = strip / 2;
+    drawKeyCircle(renderer, width / 4, topCircleY, true, true);
+    drawKeyCircle(renderer, width * 3 / 4, topCircleY, false, true);
+    drawKeyCircle(renderer, width / 4, bottomCircleY, false, true);
+    drawKeyCircle(renderer, width * 3 / 4, bottomCircleY, true, true);
   } else {
     // Circle centers match the theme's button-hint slots (BaseTheme::drawButtonHints).
     constexpr int narrowCenters[4] = {78, 183, 298, 403};
