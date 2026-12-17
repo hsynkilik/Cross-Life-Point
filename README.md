@@ -1,4 +1,4 @@
-# Cross-Life-Point (Crosspoint 2.0 + Lifepoint Counter)
+# Cross-Life-Point (Crosspoint 2.1 + Lifepoint Counter)
 
 **A Flesh and Blood life counter for the Xteink X4 and X4 Pro e-ink reader.**
 
@@ -7,7 +7,7 @@
 > project owner. It was **tested on a real Xteink X4 and a real Xteink X4 Pro**.
 
 Cross-Life-Point is the open-source [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader)
-2.0 firmware with one extra menu entry, **LifePoints**: a two-player life tracker on the e-paper
+2.1 firmware with one extra menu entry, **LifePoints**: a two-player life tracker on the e-paper
 screen. No phone on the table, no glowing screen, weeks of battery, and your e-reader stays a
 full e-reader.
 

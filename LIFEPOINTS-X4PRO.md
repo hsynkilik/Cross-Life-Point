@@ -1,4 +1,4 @@
-# Cross-Life-Point (Crosspoint 2.0 + Lifepoint Counter) for the Xteink X4 Pro (touch)
+# Cross-Life-Point (Crosspoint 2.1 + Lifepoint Counter) for the Xteink X4 Pro (touch)
 
 > **Tested on a real X4 Pro.** Make a backup before flashing (see below).
 > For the button-based Xteink X4, use the `lifepoints` branch and its releases instead
@@ -49,6 +49,10 @@ Everything else works like the X4 version:
   The history records the sum 2 seconds after the last tap.
 - A player at 0 gets a skull with crossed bones and "YOU LOSE"; half a second later the other
   player gets a trophy with rays and "YOU WIN".
+- **Based on CrossPoint 2.1.0 (new in 2.1.0):** all reading, library and touch fixes of
+  the official CrossPoint 2.1.0 release, plus its new Plugins menu entry.
+- **Top touch field 1 px lower (new in 2.1.0):** the gaps to the case edge now look the same
+  at the top and the bottom on a real X4 Pro.
 - **Auto-reset (new in 1.1):** 20 seconds after "YOU WIN" appears, both players are back at
   40/40 and the history is cleared, like a normal reset. Pressing + on the loser within these
   20 seconds cancels it and the game goes on. Leaving for the home menu and coming back starts
