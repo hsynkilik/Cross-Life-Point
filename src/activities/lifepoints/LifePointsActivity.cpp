@@ -35,6 +35,11 @@ constexpr int KEY_STRIP = 72;
 // key strip at each end, and bigger circles.
 constexpr int TOUCH_STRIP = 110;
 constexpr int TOUCH_INSET = 10;
+// The X4 Pro case covers a little more of the top edge than of the bottom one,
+// so the whole touch layout sits this much lower to look centered.
+constexpr int TOUCH_SHIFT_Y = 2;
+// The top field alone sits this much further down (checked on a real X4 Pro).
+constexpr int TOUCH_TOP_EXTRA_Y = 1;
 constexpr int TOUCH_BOX_X = 16;
 
 // Physical front keys, left to right.
@@ -347,8 +352,8 @@ int LifePointsActivity::touchZoneAt(const int x, const int y) const {
   const int height = renderer.getScreenHeight();
   const int band = TOUCH_STRIP;
   const bool leftHalf = x < width / 2;
-  if (y >= height - band) return leftHalf ? 0 : 1;
-  if (y < band) return leftHalf ? 2 : 3;
+  if (y >= height - band + TOUCH_SHIFT_Y) return leftHalf ? 0 : 1;
+  if (y < band + TOUCH_SHIFT_Y + TOUCH_TOP_EXTRA_Y) return leftHalf ? 2 : 3;
   return -1;
 }
 
@@ -549,7 +554,8 @@ void LifePointsActivity::render(RenderLock&&) {
   // Distance from the screen edge to the key strip, and the strip's height.
   const int edge = touch ? 0 : MARGIN + LINE;
   const int strip = touch ? TOUCH_STRIP : KEY_STRIP;
-  const int mid = height / 2;
+  const int dy = touch ? TOUCH_SHIFT_Y : 0;
+  const int mid = height / 2 + dy;
   if (touch) {
     renderer.fillRect(0, mid - LINE / 2, width, LINE);
   } else {
@@ -561,7 +567,7 @@ void LifePointsActivity::render(RenderLock&&) {
   // the key strip, so both number areas are the same size.
   const int innerX = MARGIN + LINE;
   const int innerW = width - 2 * innerX;
-  const int areaH = mid - LINE / 2 - edge - strip;
+  const int areaH = height / 2 - LINE / 2 - edge - strip;
   const int areaY[2] = {mid - LINE / 2 - areaH, mid + LINE / 2};
   const int lives[2] = {life1, life2};
   const bool anyDead = life1 == 0 || life2 == 0;
@@ -589,7 +595,7 @@ void LifePointsActivity::render(RenderLock&&) {
     }
   }
 
-  const int bottomCircleY = height - edge - strip / 2;
+  const int bottomCircleY = height - edge - strip / 2 + dy;
   if (touch) {
     // A frame around each band, split in the middle: the outlines are exactly
     // the touch zones (see touchZoneAt).
@@ -597,12 +603,12 @@ void LifePointsActivity::render(RenderLock&&) {
     const int boxX = TOUCH_BOX_X;
     const int boxW = width - 2 * boxX;
     const int boxH = strip - 2 * TOUCH_INSET;
-    for (const int boxY : {TOUCH_INSET, height - strip + TOUCH_INSET}) {
+    for (const int boxY : {TOUCH_INSET + dy + TOUCH_TOP_EXTRA_Y, height - strip + TOUCH_INSET + dy}) {
       renderer.drawRect(boxX, boxY, boxW, boxH, BOX_LINE, true);
       renderer.fillRect(width / 2 - BOX_LINE / 2, boxY, BOX_LINE, boxH);
     }
     // One circle per touch zone: - on each player's left.
-    const int topCircleY = strip / 2;
+    const int topCircleY = strip / 2 + dy + TOUCH_TOP_EXTRA_Y;
     drawKeyCircle(renderer, width / 4, topCircleY, true, true);
     drawKeyCircle(renderer, width * 3 / 4, topCircleY, false, true);
     drawKeyCircle(renderer, width / 4, bottomCircleY, false, true);
